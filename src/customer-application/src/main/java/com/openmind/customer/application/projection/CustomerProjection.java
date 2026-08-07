@@ -16,12 +16,13 @@ import org.springframework.kafka.core.KafkaTemplate;
 
 /**
  * Projects domain events into the {@link CustomerReadModel} and publishes integration events
- * to Kafka. Like the original EventFlow subscriber, this isn't transactionally consistent
- * with the event store — a failure here doesn't roll back the aggregate's already-committed events.
+ * to Kafka. Runs on Axon's default async {@code TrackingEventProcessor}, so it catches up on a
+ * separate thread rather than as part of the command dispatch — a {@code GET} immediately after
+ * a {@code POST} can briefly see a stale or missing read model, and a failure here doesn't roll
+ * back the aggregate's already-committed events.
  *
  * <p>Named explicitly (rather than relying on Axon's default package-derived processing group
- * name) so {@code axon.eventhandling.processors."customer-projection".mode} in application.yml
- * has an unambiguous, dot-free key to bind against.
+ * name) so its threading/consistency mode can be configured independently of other handlers.
  */
 @ProcessingGroup("customer-projection")
 public class CustomerProjection {

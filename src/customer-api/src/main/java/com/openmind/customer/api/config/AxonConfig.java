@@ -2,8 +2,8 @@ package com.openmind.customer.api.config;
 
 import com.openmind.customer.application.projection.CustomerProjection;
 import com.openmind.customer.application.query.CustomerQueryHandler;
+import com.openmind.customer.application.service.CustomerCommandService;
 import com.openmind.customer.domain.aggregate.CustomerAggregate;
-import com.openmind.customer.domain.service.CustomerCommandService;
 import com.openmind.customer.infrastructure.readmodel.CustomerReadModelRepository;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.springframework.beans.factory.annotation.Value;

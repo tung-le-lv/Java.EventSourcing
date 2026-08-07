@@ -8,7 +8,6 @@ import com.openmind.customer.domain.event.CustomerDeletedEvent;
 import com.openmind.customer.domain.event.CustomerEmailChangedEvent;
 import com.openmind.customer.domain.exception.EmailAddressRequiredException;
 import com.openmind.customer.domain.exception.EmailUnchangedException;
-import com.openmind.customer.domain.specification.ChangeEmailAddressSpecification;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
@@ -66,8 +65,7 @@ public class CustomerAggregate {
 
     @CommandHandler
     public void handle(ChangeCustomerEmailAddressCommand command) {
-        var specification = new ChangeEmailAddressSpecification(command.email());
-        if (!specification.isSatisfiedBy(email)) {
+        if (command.email().equals(email)) {
             throw new EmailUnchangedException();
         }
 

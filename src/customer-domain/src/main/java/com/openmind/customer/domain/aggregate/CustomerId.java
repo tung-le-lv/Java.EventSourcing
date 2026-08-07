@@ -4,12 +4,9 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Value type wrapping a customer's identity. Formats as {@code "customer-" + uuid},
- * mirroring EventFlow's {@code Identity<T>} string identifiers from the original .NET model.
+ * Value type wrapping a customer's identity.
  */
 public final class CustomerId {
-
-    private static final String PREFIX = "customer-";
 
     private final UUID uuid;
 
@@ -26,9 +23,7 @@ public final class CustomerId {
     }
 
     public static CustomerId of(String value) {
-        Objects.requireNonNull(value, "value must not be null");
-        var raw = value.startsWith(PREFIX) ? value.substring(PREFIX.length()) : value;
-        return new CustomerId(UUID.fromString(raw));
+        return new CustomerId(UUID.fromString(value));
     }
 
     public UUID asUuid() {
@@ -36,7 +31,7 @@ public final class CustomerId {
     }
 
     public String value() {
-        return PREFIX + uuid;
+        return uuid.toString();
     }
 
     /**

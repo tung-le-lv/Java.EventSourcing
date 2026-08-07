@@ -2,11 +2,8 @@ package com.openmind.customer.api.controller;
 
 import com.openmind.customer.application.dto.CustomerDto;
 import com.openmind.customer.application.query.GetCustomerByIdQuery;
+import com.openmind.customer.application.service.CustomerCommandService;
 import com.openmind.customer.domain.aggregate.CustomerId;
-import com.openmind.customer.domain.result.ChangeEmailResult;
-import com.openmind.customer.domain.result.CreateCustomerResult;
-import com.openmind.customer.domain.result.DeleteCustomerResult;
-import com.openmind.customer.domain.service.CustomerCommandService;
 import org.axonframework.queryhandling.QueryGateway;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -44,7 +41,7 @@ public class CustomerController {
 
     @PostMapping
     public ResponseEntity<?> createCustomer(@RequestBody CreateCustomerRequest request) {
-        var result = commandService.createCustomer(
+        var id = commandService.createCustomer(
                 request.firstName(),
                 request.lastName(),
                 request.phoneNumber(),
@@ -54,21 +51,13 @@ public class CustomerController {
                 request.dateOfBirth(),
                 "");
 
-        return switch (result) {
-            case CreateCustomerResult.EmailAddressRequired ignored ->
-                    ResponseEntity.badRequest().body("Email address is required.");
-            case CreateCustomerResult.Success success -> ResponseEntity.ok(success.customerId());
-        };
+        return ResponseEntity.ok(id.asUuid());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteCustomer(@PathVariable UUID id) {
-        var result = commandService.deleteCustomer(CustomerId.of(id), "");
-
-        return switch (result) {
-            case DeleteCustomerResult.CustomerNotFound ignored -> ResponseEntity.notFound().build();
-            case DeleteCustomerResult.Success success -> ResponseEntity.ok(success.customerId());
-        };
+        commandService.deleteCustomer(CustomerId.of(id), "");
+        return ResponseEntity.ok(id);
     }
 
     @PostMapping("/{id}/email")
@@ -77,14 +66,7 @@ public class CustomerController {
             return ResponseEntity.badRequest().build();
         }
 
-        var result = commandService.changeEmailAddress(CustomerId.of(id), request.email());
-
-        return switch (result) {
-            case ChangeEmailResult.CustomerNotFound ignored ->
-                    ResponseEntity.status(404).body("Customer not found.");
-            case ChangeEmailResult.NewEmailMustBeDifferentFromTheCurrent ignored ->
-                    ResponseEntity.status(422).body("New email must be different from the current email.");
-            case ChangeEmailResult.Success ignored -> ResponseEntity.ok().build();
-        };
+        commandService.changeEmailAddress(CustomerId.of(id), request.email());
+        return ResponseEntity.ok().build();
     }
 }
