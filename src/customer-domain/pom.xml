@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.openmind</groupId>
+        <artifactId>customer-event-sourcing</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>customer-domain</artifactId>
+    <packaging>jar</packaging>
+    <name>Customer Domain</name>
+    <description>Customer aggregate, domain events and business rules (Axon event-sourced)</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.axonframework</groupId>
+            <artifactId>axon-modelling</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.axonframework</groupId>
+            <artifactId>axon-messaging</artifactId>
+        </dependency>
+        <!-- Only for the @Aggregate stereotype, so Axon Spring Boot's autoconfiguration can
+             discover and wire the aggregate's repository/command handler itself, rather than
+             this needing to be hand-assembled (see AxonConfig in customer-api). -->
+        <dependency>
+            <groupId>org.axonframework</groupId>
+            <artifactId>axon-spring</artifactId>
+        </dependency>
+    </dependencies>
+</project>

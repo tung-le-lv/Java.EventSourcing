@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: Customer
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+axon:
+  axonserver:
+    enabled: false
+  # Axon defaults to XStream for event/message serialization, which whitelists only the main
+  # application class's package for deserialization — our domain events live in a sibling
+  # package (com.openmind.customer.domain.event), so XStream's security mapper rejects them
+  # with ForbiddenClassException. Jackson (already on the classpath for the web layer) avoids
+  # that whitelist entirely and produces more readable JSON in the event store besides.
+  serializer:
+    general: jackson
+  eventhandling:
+    processors:
+      # CustomerProjection (@ProcessingGroup("customer-projection")) is switched from Axon's
+      # default async TrackingEventProcessor to a subscribing (synchronous) processor, matching
+      # the original EventFlow subscriber's ISubscribeSynchronousTo semantics — the read model
+      # is updated as part of the same command dispatch, not caught up later on a separate
+      # polling thread.
+      customer-projection:
+        mode: subscribing
+
+kafka:
+  topic: customer-events
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
