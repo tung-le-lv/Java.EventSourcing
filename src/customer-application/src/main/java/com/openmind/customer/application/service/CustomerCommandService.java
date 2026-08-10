@@ -1,12 +1,13 @@
 package com.openmind.customer.application.service;
 
+import java.time.LocalDate;
+
+import org.axonframework.commandhandling.gateway.CommandGateway;
+
 import com.openmind.customer.domain.aggregate.CustomerId;
 import com.openmind.customer.domain.command.ChangeCustomerEmailAddressCommand;
 import com.openmind.customer.domain.command.CreateCustomerCommand;
 import com.openmind.customer.domain.command.DeleteCustomerCommand;
-import org.axonframework.commandhandling.gateway.CommandGateway;
-
-import java.time.LocalDate;
 
 /**
  * Thin wrapper around Axon's {@link CommandGateway}. Failures (domain validation exceptions
@@ -31,8 +32,10 @@ public class CustomerCommandService {
             LocalDate dateOfBirth,
             String createdBy) {
         var id = CustomerId.newId();
+
         commandGateway.sendAndWait(new CreateCustomerCommand(
                 id, firstName, lastName, phoneNumber, email, address, billingAddress, dateOfBirth, createdBy));
+        
         return id;
     }
 

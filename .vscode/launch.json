@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "CustomerApiApplication (dev)",
+            "request": "launch",
+            "mainClass": "com.openmind.customer.api.CustomerApiApplication",
+            "projectName": "customer-api",
+            "args": "--spring.profiles.active=dev",
+            "preLaunchTask": "infra: start (docker compose)"
+        }
+    ]
+}

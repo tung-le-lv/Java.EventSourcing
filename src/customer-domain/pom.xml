@@ -32,5 +32,11 @@
             <groupId>org.axonframework</groupId>
             <artifactId>axon-spring</artifactId>
         </dependency>
+        <!-- Constraint annotations (@NotBlank etc.) on command records, enforced at dispatch
+             time by the BeanValidationInterceptor registered in AxonConfig. -->
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
     </dependencies>
 </project>

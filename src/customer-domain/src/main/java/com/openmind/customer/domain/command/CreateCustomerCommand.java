@@ -1,6 +1,7 @@
 package com.openmind.customer.domain.command;
 
 import com.openmind.customer.domain.aggregate.CustomerId;
+import jakarta.validation.constraints.NotBlank;
 import org.axonframework.modelling.command.TargetAggregateIdentifier;
 
 import java.time.LocalDate;
@@ -10,7 +11,7 @@ public record CreateCustomerCommand(
         String firstName,
         String lastName,
         String phoneNumber,
-        String email,
+        @NotBlank String email,
         String address,
         String billingAddress,
         LocalDate dateOfBirth,

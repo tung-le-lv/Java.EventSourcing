@@ -6,7 +6,6 @@ import com.openmind.customer.domain.command.DeleteCustomerCommand;
 import com.openmind.customer.domain.event.CustomerCreatedEvent;
 import com.openmind.customer.domain.event.CustomerDeletedEvent;
 import com.openmind.customer.domain.event.CustomerEmailChangedEvent;
-import com.openmind.customer.domain.exception.EmailAddressRequiredException;
 import com.openmind.customer.domain.exception.EmailUnchangedException;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.eventsourcing.EventSourcingHandler;
@@ -41,10 +40,6 @@ public class CustomerAggregate {
 
     @CommandHandler
     public CustomerAggregate(CreateCustomerCommand command) {
-        if (command.email() == null || command.email().isBlank()) {
-            throw new EmailAddressRequiredException();
-        }
-
         apply(new CustomerCreatedEvent(
                 command.id().value(),
                 command.firstName(),

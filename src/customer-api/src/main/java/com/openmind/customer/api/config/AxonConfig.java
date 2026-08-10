@@ -5,7 +5,10 @@ import com.openmind.customer.application.query.CustomerQueryHandler;
 import com.openmind.customer.application.service.CustomerCommandService;
 import com.openmind.customer.domain.aggregate.CustomerAggregate;
 import com.openmind.customer.infrastructure.readmodel.CustomerReadModelRepository;
+import org.axonframework.commandhandling.CommandBus;
+import org.axonframework.commandhandling.CommandMessage;
 import org.axonframework.commandhandling.gateway.CommandGateway;
+import org.axonframework.messaging.interceptors.BeanValidationInterceptor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -25,6 +28,18 @@ public class AxonConfig {
     @Bean
     public CustomerCommandService customerCommandService(CommandGateway commandGateway) {
         return new CustomerCommandService(commandGateway);
+    }
+
+    /**
+     * Validates {@code jakarta.validation} constraints (e.g. {@code @NotBlank}) on a command's
+     * payload before it reaches its {@code @CommandHandler}, throwing {@code JSR303ViolationException}
+     * (mapped to a 400 by {@code CustomerExceptionHandler}) if any are violated.
+     */
+    @Bean
+    public BeanValidationInterceptor<CommandMessage<?>> beanValidationInterceptor(CommandBus commandBus) {
+        var interceptor = new BeanValidationInterceptor<CommandMessage<?>>();
+        commandBus.registerHandlerInterceptor(interceptor);
+        return interceptor;
     }
 
     @Bean

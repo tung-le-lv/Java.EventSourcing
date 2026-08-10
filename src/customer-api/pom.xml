@@ -27,6 +27,14 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
+        <!-- Hibernate Validator, the Jakarta Bean Validation implementation backing Axon's
+             BeanValidationInterceptor (registered in AxonConfig) that validates command
+             payloads (e.g. @NotBlank fields) before they reach an @CommandHandler. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>org.axonframework</groupId>
             <artifactId>axon-spring-boot-starter</artifactId>

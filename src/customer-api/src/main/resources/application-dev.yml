@@ -1,22 +1,14 @@
 spring:
-  # options=-c TimeZone=UTC pins the Postgres session timezone explicitly — without it, pgjdbc
-  # sends the JVM's default zone id as a startup parameter, which Postgres rejects if that id
-  # isn't one it recognizes (e.g. the "Asia/Saigon" legacy alias on some tzdata builds).
   datasource:
-    url: jdbc:postgresql://localhost:5433/Customer?options=-c%20TimeZone=UTC
+    url: jdbc:postgresql://localhost:5433/Customer
     username: postgres
     password: postgres
   kafka:
-    # Redpanda's external listener is published on host port 9092 (docker-compose maps
-    # "9092:19092") — 19092 is the *container-internal* external port and isn't published
-    # to the host at all, so a host-side client must use 9092.
     bootstrap-servers: localhost:9092
 
 kafka:
   topic: customer-events
 
-# redpanda-console (docker-compose infra) already publishes host port 8080, so the API
-# needs a different port when both are running locally at once.
 server:
   port: 8090
 
